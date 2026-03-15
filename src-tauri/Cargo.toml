@@ -1,0 +1,20 @@
+[package]
+name = "eureka-app"
+version = "1.0.0"
+description = "Eureka - Premium Idea Capture"
+authors = ["Eureka Team"]
+license = ""
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = [ "fs-remove-file", "fs-write-file", "fs-rename-file", "fs-copy-file", "fs-remove-dir", "fs-exists", "fs-create-dir", "fs-read-dir", "fs-read-file", "dialog-save", "global-shortcut-all", "notification-all", "shell-open", "system-tray"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

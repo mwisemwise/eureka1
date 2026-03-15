@@ -1,0 +1,17 @@
+{
+  "name": "Eureka Hybrid Codex",
+  "short_name": "Eureka",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071526",
+  "theme_color": "#0d2742",
+  "description": "Capture ideas fast with voice wake, shake wake, and local-only storage.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

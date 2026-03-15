@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eureka Hybrid Codex</title>
+  <meta name="description" content="Eureka - Honor the spark within." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #071526;
+      --bg-2: #0d2742;
+      --panel: rgba(13, 34, 58, 0.9);
+      --panel-2: rgba(18, 45, 76, 0.96);
+      --text: #f2f7ff;
+      --muted: #a8c3e1;
+      --accent: #34d399;
+      --accent-2: #2ec4ff;
+      --danger: #ef476f;
+      --border: #365b87;
+      --shadow: 0 22px 38px rgba(2, 8, 16, 0.45);
+      --radius: 16px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --btn-h: 48px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      background:
+        radial-gradient(circle at 8% 6%, #23598e 0%, transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.15) 0%, transparent 22%),
+        linear-gradient(160deg, var(--bg-2) 0%, var(--bg) 62%, #050d17 100%);
+      color: var(--text);
+      letter-spacing: 0.1px;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-3);
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      box-shadow: var(--shadow);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .panel h1, .panel h2, .panel h3 {
+      margin: 0 0 var(--space-1);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .column-body {
+      margin-top: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: var(--btn-h);
+      border-radius: 12px;
+      border: 1px solid #5ea0d4;
+      background: linear-gradient(180deg, #3f8ecc, #236294);
+      color: #f6fbff;
+      font-weight: 700;
+      padding: var(--space-1) var(--space-2);
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(5, 16, 31, 0.35);
+      transition: transform 0.12s ease, filter 0.12s ease;
+      text-align: center;
+    }
+
+    .btn:hover { filter: brightness(1.07); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-large {
+      min-height: calc(var(--btn-h) * 1.5);
+      font-size: 1.3rem;
+      border-width: 2px;
+      background: linear-gradient(180deg, #46d59d, #2da876);
+      border-color: #70f0bf;
+      color: #062017;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 12px 24px rgba(52, 211, 153, 0.3);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #4a6d91, #385675);
+      border-color: #7396ba;
+      color: #e9f4ff;
+    }
+
+    .btn-inline {
+      width: auto;
+      min-width: 120px;
+    }
+
+    .btn-subtle {
+      background: linear-gradient(180deg, #4a6281, #344b66);
+      border-color: #7d9bbc;
+      color: #e8f2fd;
+    }
+
+    .btn-switch {
+      width: 56px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid #87add0;
+      background: #2f4d6d;
+      box-shadow: none;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: min(780px, 90vh);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .tagline {
+      color: #d4f6e7;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .home-panel {
+      width: min(760px, 100%);
+      max-height: 100%;
+    }
+
+    .capture-main {
+      width: min(420px, 100%);
+      min-height: 84px;
+    }
+
+    .home-nav-wrap {
+      width: min(300px, 100%);
+      margin-top: var(--space-1);
+    }
+
+    .drawer-panel {
+      display: none;
+      position: fixed;
+      inset: 24px;
+      z-index: 25;
+      overflow: auto;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(12, 32, 55, 0.98), rgba(8, 24, 40, 0.98));
+    }
+
+    .drawer-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .drawer-close {
+      width: auto;
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .card {
+      border: 1px solid #537da6;
+      border-radius: 12px;
+      padding: var(--space-2);
+      background: linear-gradient(180deg, rgba(7, 21, 36, 0.88), rgba(11, 29, 49, 0.82));
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.28;
+      color: #f6faff;
+    }
+
+    .card-preview {
+      margin: 0;
+      color: #c8dbf0;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      max-height: 2.7em;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .card-delete {
+      border: 1px solid #c97189;
+      border-radius: 8px;
+      background: rgba(80, 22, 37, 0.75);
+      color: #ffd8e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .card-delete:hover {
+      filter: brightness(1.08);
+    }
+
+    .card-delete:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      filter: none;
+    }
+
+    .card-rename {
+      border: 1px solid #7fa2c8;
+      border-radius: 8px;
+      background: rgba(43, 71, 101, 0.72);
+      color: #eff7ff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .card-rename:hover {
+      filter: brightness(1.08);
+    }
+
+    .trust-card {
+      border: 1px solid #4e739b;
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(14, 35, 58, 0.78), rgba(8, 24, 40, 0.65));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trust-card strong {
+      color: #d7fcec;
+      letter-spacing: 0.3px;
+    }
+
+    .trust-list {
+      margin: 2px 0 0;
+      padding-left: 16px;
+      color: #d6e6f7;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .advanced {
+      border: 1px solid #4d739e;
+      border-radius: 12px;
+      background: rgba(8, 23, 40, 0.6);
+      padding: 10px 12px;
+    }
+
+    .advanced > summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #dcecff;
+      list-style: none;
+      outline: none;
+    }
+
+    .advanced > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .advanced > summary::after {
+      content: "Expand";
+      float: right;
+      font-weight: 500;
+      color: #9fbcda;
+      font-size: 0.8rem;
+    }
+
+    .advanced[open] > summary::after {
+      content: "Collapse";
+    }
+
+    .advanced-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .search,
+    .slider,
+    .select,
+    .pin-input,
+    textarea {
+      width: 100%;
+      border: 1px solid #638cb5;
+      border-radius: 10px;
+      padding: var(--space-1);
+      background: rgba(6, 18, 32, 0.85);
+      color: #f6fbff;
+      font-size: 0.95rem;
+    }
+
+    textarea { 
+      min-height: 140px; 
+      resize: vertical;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    
+    .row { display: flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
+
+    .vault-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vault-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+
+    .btn-export-inline {
+      width: auto;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: linear-gradient(180deg, #4d6482, #374b64);
+      border-color: #7e9fbd;
+      color: #ecf5ff;
+    }
+
+    .idea-title-input {
+      width: 100%;
+      border: 1px solid #638cb5;
+      border-radius: 10px;
+      padding: var(--space-1);
+      background: rgba(6, 18, 32, 0.85);
+      color: #f6fbff;
+      font-size: 0.95rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      border: 1px solid #4f769d;
+      border-radius: 12px;
+      padding: var(--space-2);
+      background: rgba(7, 22, 37, 0.6);
+    }
+
+    .switch {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s ease;
+    }
+
+    .switch.on {
+      background: #2ab97f;
+      border-color: #7de4b8;
+    }
+
+    .switch.on::after {
+      transform: translateX(24px);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 15, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2);
+      z-index: 12;
+    }
+
+    .overlay.active { display: flex; }
+
+    .modal {
+      width: min(680px, 100%);
+      border: 1px solid #5f88b3;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #122d4b, #0d2238);
+      padding: var(--space-2);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: #dcf6e9;
+      min-height: 1.1em;
+    }
+
+    .status.warning {
+      color: #ffd8a8;
+    }
+
+    .status.success {
+      color: #d3fbe9;
+    }
+
+    .tiny { font-size: 0.8rem; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .btn-nav {
+      width: min(240px, 100%);
+      min-height: 42px;
+      padding: var(--space-1) var(--space-2);
+      border-radius: 10px;
+      border: 1px solid #5ea0d4;
+      background: linear-gradient(180deg, #3f8ecc, #236294);
+      color: #f6fbff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(5, 16, 31, 0.3);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    
+    .btn-nav:hover { filter: brightness(1.07); }
+    .btn-nav:active { transform: translateY(1px); }
+
+    .btn-nav-visit {
+      min-height: 52px;
+      font-size: 1.02rem;
+      border-width: 2px;
+      border-color: #89f3c4;
+      background: linear-gradient(180deg, #4fe3a9, #2eb57f);
+      color: #07261a;
+      font-weight: 800;
+    }
+
+    .nav-hub {
+      position: relative;
+      width: min(300px, 100%);
+    }
+
+    .nav-trigger {
+      min-height: 46px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .nav-cascade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(8, 23, 40, 0.97);
+      border: 1px solid #4f769d;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-hub:hover .nav-cascade,
+    .nav-hub.open .nav-cascade {
+      display: flex;
+    }
+
+    .nav-link {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid #638cb5;
+      background: linear-gradient(180deg, #3f8ecc, #236294);
+      color: #f6fbff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      padding: 8px 12px;
+    }
+
+    .nav-link:hover {
+      filter: brightness(1.08);
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #dbe9f7;
+      line-height: 1.4;
+      font-size: 0.93rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-1);
+    }
+
+    .stat-card {
+      border: 1px solid #4f769d;
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(7, 22, 37, 0.6);
+    }
+
+    .stat-label {
+      color: #afc9e6;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #f3fbff;
+      line-height: 1;
+    }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .app {
+        min-height: 100vh;
+        height: auto;
+        padding: var(--space-2);
+      }
+      .hero { min-height: 0; }
+      .tagline { white-space: normal; }
+      .btn-nav {
+        width: 100%;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-hub {
+        width: 100%;
+      }
+      .nav-cascade {
+        position: static;
+        margin-top: 8px;
+      }
+      .drawer-panel {
+        inset: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <section class="panel drawer-panel" id="leftPanel">
+      <div class="drawer-head">
+        <h2>Idea Vault</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+            <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+            <button class="nav-link" type="button" data-nav="stats">Stats</button>
+            <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <input id="searchInput" class="search" type="search" placeholder="Search ideas" aria-label="Search ideas" />
+        <div class="vault-toolbar">
+          <div id="vaultCount" class="vault-count">0 ideas</div>
+          <select id="sortSelect" class="select" aria-label="Sort ideas">
+            <option value="date-desc">Newest</option>
+            <option value="date-asc">Oldest</option>
+            <option value="title-asc">Title A-Z</option>
+            <option value="title-desc">Title Z-A</option>
+          </select>
+          <button id="exportBtn" class="btn btn-export-inline" type="button">Export</button>
+        </div>
+        <div id="ideasList" class="list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel home-panel">
+      <div class="hero">
+        <h1>Eureka</h1>
+        <p class="tagline">Honor the spark within</p>
+        <button class="btn btn-large capture-main" id="captureBtn" type="button">Capture Idea</button>
+        <div class="home-nav-wrap">
+          <div class="nav-hub">
+            <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+            <div class="nav-cascade" role="menu">
+              <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+              <button class="nav-link" type="button" data-nav="settings">Settings</button>
+              <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+              <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+              <button class="nav-link" type="button" data-nav="stats">Stats</button>
+              <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel drawer-panel" id="rightPanel">
+      <div class="drawer-head">
+        <h2>Settings</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+            <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+            <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+            <button class="nav-link" type="button" data-nav="stats">Stats</button>
+            <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <div class="status success" id="trustStatus">Ready. Local-only vault active.</div>
+        <label class="tiny" for="securityMode">Security lock</label>
+        <select id="securityMode" class="select" aria-label="Security mode">
+          <option value="none">None</option>
+          <option value="pin">PIN lock</option>
+          <option value="biometric">Biometric (WebAuthn)</option>
+        </select>
+        <div class="tiny">Set PIN lock to protect access when visiting ideas and exporting recorded ideas.</div>
+        <div id="pinSetup" class="hidden">
+          <label class="tiny" for="pinInput">Set 4-8 digit PIN</label>
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Enter PIN" />
+          <button class="btn btn-secondary" id="savePinBtn" type="button">Save PIN</button>
+        </div>
+        <button class="btn" id="saveSettingsBtn" type="button">Save Settings</button>
+        <div class="status" id="settingsStatus"></div>
+      </div>
+    </section>
+
+    <section class="panel drawer-panel" id="bestPracticesPanel">
+      <div class="drawer-head">
+        <h2>Best Practices</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+            <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+            <button class="nav-link" type="button" data-nav="stats">Stats</button>
+            <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <ol class="info-list">
+          <li>Capture within ten seconds, refine later.</li>
+          <li>Use short titles so fast search stays useful.</li>
+          <li>Keep context in content and category tags.</li>
+          <li>Use talk-to-text with recording when you want both transcript and audio.</li>
+          <li>Ideas are protected from deletion for the first 24 hours.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel drawer-panel" id="howToPanel">
+      <div class="drawer-head">
+        <h2>How To Use</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+            <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+            <button class="nav-link" type="button" data-nav="stats">Stats</button>
+            <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <ol class="info-list">
+          <li>Capture idea by pressing the Capture Idea button.</li>
+          <li>Use input mode: Type, Talk to Text, and optional Record Voice for transcript + audio together.</li>
+          <li>Capture idea, then save. You can add title, category, and content.</li>
+          <li>Visit Ideas to add more detail later, sort, rename, export, or delete after 24 hours.</li>
+          <li>Your ideas stay local and private; we do not have access to them.</li>
+          <li>Export makes cloud backup easy in case device data is unavailable.</li>
+          <li>Configure PIN in Settings before storing sensitive ideas.</li>
+          <li>The app never auto-deletes ideas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel drawer-panel" id="statsPanel">
+      <div class="drawer-head">
+        <h2>Stats</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+            <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+            <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+            <button class="nav-link" type="button" data-nav="wake">Wake Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Ideas</div>
+            <div class="stat-value" id="statsTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Text Ideas</div>
+            <div class="stat-value" id="statsText">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Voice Ideas</div>
+            <div class="stat-value" id="statsVoice">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Newest Today</div>
+            <div class="stat-value" id="statsFresh">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Protected (&lt;24h)</div>
+            <div class="stat-value" id="statsExpiring">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel drawer-panel" id="wakePanel">
+      <div class="drawer-head">
+        <h2>Wake Tools</h2>
+        <div class="nav-hub">
+          <button class="btn btn-subtle nav-trigger" type="button">Navigate</button>
+          <div class="nav-cascade" role="menu">
+            <button class="nav-link" type="button" data-nav="home">Main Page</button>
+            <button class="nav-link" type="button" data-nav="ideas">Visit Ideas</button>
+            <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            <button class="nav-link" type="button" data-nav="practices">Best Practices</button>
+            <button class="nav-link" type="button" data-nav="howto">How To Use</button>
+            <button class="nav-link" type="button" data-nav="stats">Stats</button>
+          </div>
+        </div>
+      </div>
+      <div class="column-body">
+        <div class="toggle-row">
+          <div>
+            <strong>Voice trigger</strong>
+            <div class="tiny">Wake phrase: "Eureka"</div>
+          </div>
+          <button class="btn btn-switch switch" id="voiceToggle" type="button" aria-label="Toggle voice trigger"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Shake-to-wake</strong>
+            <div class="tiny">Shake phone 3 times to wake Eureka</div>
+          </div>
+          <button class="btn btn-switch switch" id="shakeToggle" type="button" aria-label="Toggle shake trigger"></button>
+        </div>
+        <label class="tiny" for="shakeSensitivity">Shake sensitivity</label>
+        <input id="shakeSensitivity" class="slider" type="range" min="6" max="25" step="1" />
+        <div class="tiny" id="shakeValue"></div>
+        <div class="status" id="triggerStatus"></div>
+        <button class="btn" id="saveWakeBtn" type="button">Save Wake Settings</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="captureOverlay" aria-modal="true" role="dialog">
+    <section class="modal">
+      <h2>Instant Capture</h2>
+      <input id="ideaTitleInput" class="idea-title-input" type="text" maxlength="40" placeholder="Idea title (optional)" aria-label="Idea title (optional)" />
+      <select id="ideaCategoryInput" class="select" aria-label="Idea category">
+        <option value="general">General</option>
+        <option value="product">Product</option>
+        <option value="marketing">Marketing</option>
+        <option value="operations">Operations</option>
+        <option value="personal">Personal</option>
+        <option value="voice">Voice Note</option>
+      </select>
+      <textarea id="ideaInput" placeholder="What idea just hit you?" aria-label="Idea input"></textarea>
+      <div class="row">
+        <label class="tiny" style="display:flex;align-items:center;gap:8px;">
+          <input id="modeType" type="radio" name="captureMode" value="type" checked />
+          Type
+        </label>
+        <label class="tiny" style="display:flex;align-items:center;gap:8px;">
+          <input id="modeTalk" type="radio" name="captureMode" value="talk" />
+          Talk to Text
+        </label>
+        <label class="tiny" style="display:flex;align-items:center;gap:8px;">
+          <input id="recordToggle" type="checkbox" />
+          Record Voice
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn btn-secondary btn-inline" id="applyInputBtn" type="button">Start Input</button>
+        <button class="btn btn-secondary btn-inline" id="backToMainBtn" type="button">Back to Main Page</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-inline" id="saveIdeaBtn" type="button">Save Idea</button>
+      </div>
+      <div class="status" id="captureStatus"></div>
+      <audio id="previewAudio" controls class="hidden"></audio>
+    </section>
+  </div>
+
+  <div class="overlay" id="unlockOverlay" aria-modal="true" role="dialog">
+    <section class="modal">
+      <h2>Unlock Idea Vault</h2>
+      <p class="tiny">Enter PIN or use biometric unlock if enabled.</p>
+      <input id="unlockPinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Enter PIN" />
+      <div class="row">
+        <button class="btn btn-inline" id="unlockPinBtn" type="button">Unlock with PIN</button>
+        <button class="btn btn-secondary btn-inline" id="unlockBioBtn" type="button">Unlock with Biometric</button>
+      </div>
+      <div class="status" id="unlockStatus"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      settings: 'eureka.settings.v1',
+      vault: 'eureka.vault.enc.v1',
+      installSecret: 'eureka.install.secret.v1',
+      ideaCounter: 'eureka.idea.counter.v1',
+      pinHash: 'eureka.pin.hash.v1',
+      webauthnId: 'eureka.webauthn.id.v1'
+    };
+
+    const DEFAULT_SETTINGS = {
+      voiceTrigger: true,
+      shakeTrigger: true,
+      shakeSensitivity: 14,
+      securityMode: 'none'
+    };
+    const IDEA_PROTECTION_MS = 24 * 60 * 60 * 1000;
+
+    const state = {
+      settings: { ...DEFAULT_SETTINGS },
+      ideas: [],
+      search: '',
+      sortMode: 'date-desc',
+      overlayOpen: false,
+      isLocked: false,
+      voiceWakeRunning: false,
+      mediaRecorder: null,
+      audioChunks: [],
+      audioDataUrl: '',
+      wakeRecognition: null,
+      dictateRecognition: null,
+      lastShakeAt: 0,
+      shakeHits: [],
+      stopRecordingAfterDictation: false,
+      vaultRecovered: false
+    };
+
+    const el = {
+      root: document.getElementById('appRoot'),
+      captureBtn: document.getElementById('captureBtn'),
+      navHubs: document.querySelectorAll('.nav-hub'),
+      navTriggers: document.querySelectorAll('.nav-trigger'),
+      navLinks: document.querySelectorAll('.nav-link'),
+      leftPanel: document.getElementById('leftPanel'),
+      rightPanel: document.getElementById('rightPanel'),
+      bestPracticesPanel: document.getElementById('bestPracticesPanel'),
+      howToPanel: document.getElementById('howToPanel'),
+      statsPanel: document.getElementById('statsPanel'),
+      wakePanel: document.getElementById('wakePanel'),
+      ideasList: document.getElementById('ideasList'),
+      searchInput: document.getElementById('searchInput'),
+      sortSelect: document.getElementById('sortSelect'),
+      exportBtn: document.getElementById('exportBtn'),
+      vaultCount: document.getElementById('vaultCount'),
+      statsTotal: document.getElementById('statsTotal'),
+      statsText: document.getElementById('statsText'),
+      statsVoice: document.getElementById('statsVoice'),
+      statsFresh: document.getElementById('statsFresh'),
+      statsExpiring: document.getElementById('statsExpiring'),
+      trustStatus: document.getElementById('trustStatus'),
+      voiceToggle: document.getElementById('voiceToggle'),
+      shakeToggle: document.getElementById('shakeToggle'),
+      shakeSensitivity: document.getElementById('shakeSensitivity'),
+      shakeValue: document.getElementById('shakeValue'),
+      triggerStatus: document.getElementById('triggerStatus'),
+      securityMode: document.getElementById('securityMode'),
+      pinSetup: document.getElementById('pinSetup'),
+      pinInput: document.getElementById('pinInput'),
+      savePinBtn: document.getElementById('savePinBtn'),
+      saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+      saveWakeBtn: document.getElementById('saveWakeBtn'),
+      settingsStatus: document.getElementById('settingsStatus'),
+      captureOverlay: document.getElementById('captureOverlay'),
+      backToMainBtn: document.getElementById('backToMainBtn'),
+      ideaTitleInput: document.getElementById('ideaTitleInput'),
+      ideaCategoryInput: document.getElementById('ideaCategoryInput'),
+      ideaInput: document.getElementById('ideaInput'),
+      modeType: document.getElementById('modeType'),
+      modeTalk: document.getElementById('modeTalk'),
+      recordToggle: document.getElementById('recordToggle'),
+      applyInputBtn: document.getElementById('applyInputBtn'),
+      saveIdeaBtn: document.getElementById('saveIdeaBtn'),
+      captureStatus: document.getElementById('captureStatus'),
+      previewAudio: document.getElementById('previewAudio'),
+      unlockOverlay: document.getElementById('unlockOverlay'),
+      unlockPinInput: document.getElementById('unlockPinInput'),
+      unlockPinBtn: document.getElementById('unlockPinBtn'),
+      unlockBioBtn: document.getElementById('unlockBioBtn'),
+      unlockStatus: document.getElementById('unlockStatus')
+    };
+
+    function b64Encode(bytes) {
+      let binary = '';
+      const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+      const chunk = 0x8000;
+      for (let i = 0; i < arr.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, arr.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function b64Decode(str) {
+      const binary = atob(str);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        out[i] = binary.charCodeAt(i);
+      }
+      return out;
+    }
+
+    async function digestText(text) {
+      const enc = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', enc);
+      return b64Encode(new Uint8Array(hash));
+    }
+
+    function ensureInstallSecret() {
+      let secret = localStorage.getItem(STORAGE_KEYS.installSecret);
+      if (!secret) {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        secret = b64Encode(bytes);
+        localStorage.setItem(STORAGE_KEYS.installSecret, secret);
+      }
+      return secret;
+    }
+
+    async function deriveAesKey(secret) {
+      const salt = new TextEncoder().encode('eureka-static-salt-v1');
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(secret),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptPayload(obj, secret) {
+      const iv = new Uint8Array(12);
+      crypto.getRandomValues(iv);
+      const key = await deriveAesKey(secret);
+      const plain = new TextEncoder().encode(JSON.stringify(obj));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
+      return {
+        iv: b64Encode(iv),
+        data: b64Encode(new Uint8Array(cipher))
+      };
+    }
+
+    async function decryptPayload(payload, secret) {
+      const key = await deriveAesKey(secret);
+      const iv = b64Decode(payload.iv);
+      const enc = b64Decode(payload.data);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, enc);
+      const text = new TextDecoder().decode(plain);
+      return JSON.parse(text);
+    }
+
+    async function saveVault() {
+      const secret = state.settings.securityMode === 'pin' ? state.pinSecret : ensureInstallSecret();
+      const enc = await encryptPayload({ ideas: state.ideas }, secret);
+      localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(enc));
+    }
+
+    async function loadVault() {
+      const raw = localStorage.getItem(STORAGE_KEYS.vault);
+      if (!raw) return [];
+      try {
+        const payload = JSON.parse(raw);
+        const secret = state.settings.securityMode === 'pin' ? state.pinSecret : ensureInstallSecret();
+        const data = await decryptPayload(payload, secret);
+        if (!data || !Array.isArray(data.ideas)) return [];
+        return data.ideas.map((idea) => normalizeIdea(idea));
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEYS.vault);
+        state.vaultRecovered = true;
+        return [];
+      }
+    }
+
+    function normalizeIdea(input = {}) {
+      const audio = typeof input.audio === 'string' ? input.audio : '';
+      const rawText = typeof input.text === 'string' ? input.text.trim() : '';
+      const rawTitle = typeof input.title === 'string' ? input.title.trim() : '';
+      const rawContent = typeof input.content === 'string' ? input.content.trim() : '';
+      const legacyLines = rawText ? rawText.split('\n') : [];
+      const legacyTitle = legacyLines.length ? legacyLines[0].trim() : '';
+      const legacyContent = legacyLines.length > 1 ? legacyLines.slice(1).join('\n').trim() : rawText;
+      let title = rawTitle || legacyTitle;
+      let content = rawContent || legacyContent;
+      if (!title && content) {
+        title = String(content).split('\n')[0].trim();
+      }
+      if (!content && title) {
+        content = title;
+      }
+      if (!content && audio) {
+        content = '[Voice note]';
+      }
+      if (!title) {
+        title = '[Untitled idea]';
+      }
+      const savedAtNum = Number(input.savedAt ?? input.createdAt);
+      const number = Number(input.number);
+      const source = input.source === 'voice' || input.source === 'text'
+        ? input.source
+        : (audio ? 'voice' : 'text');
+      const rawCategory = typeof input.category === 'string' ? input.category.trim() : '';
+      const category = rawCategory || (source === 'voice' ? 'voice' : 'general');
+      return {
+        id: typeof input.id === 'string' && input.id.trim() ? input.id : crypto.randomUUID(),
+        number: Number.isFinite(number) && number > 0 ? Math.floor(number) : null,
+        title,
+        category,
+        content: content || '[Untitled idea]',
+        savedAt: Number.isFinite(savedAtNum) && savedAtNum > 0 ? savedAtNum : Date.now(),
+        audio,
+        source
+      };
+    }
+
+    function formatDate(ms) {
+      const d = new Date(ms);
+      return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    function getIdeaTitle(idea) {
+      return String((idea && idea.title) || '').trim() || '[Untitled idea]';
+    }
+
+    function getIdeaPreview(idea) {
+      const cleaned = String((idea && idea.content) || '').replace(/\s+/g, ' ').trim();
+      if (!cleaned) return '';
+      return cleaned.length > 110 ? `${cleaned.slice(0, 110)}...` : cleaned;
+    }
+
+    function syncIdeaCounterFromIdeas() {
+      const maxInIdeas = state.ideas.reduce((max, idea) => {
+        const n = Number(idea.number);
+        return Number.isFinite(n) && n > max ? n : max;
+      }, 0);
+      const current = Number(localStorage.getItem(STORAGE_KEYS.ideaCounter) || 0);
+      const safeCurrent = Number.isFinite(current) && current > 0 ? current : 0;
+      const synced = Math.max(safeCurrent, maxInIdeas);
+      localStorage.setItem(STORAGE_KEYS.ideaCounter, String(synced));
+    }
+
+    function repairIdeaNumbers() {
+      const before = state.ideas.map((idea) => String(idea.number || '')).join(',');
+      const seen = new Set();
+      let max = 0;
+      const byAge = [...state.ideas].sort((a, b) => a.savedAt - b.savedAt);
+      byAge.forEach((idea) => {
+        const n = Number(idea.number);
+        if (Number.isFinite(n) && n > 0 && !seen.has(Math.floor(n))) {
+          idea.number = Math.floor(n);
+          seen.add(idea.number);
+          if (idea.number > max) max = idea.number;
+        } else {
+          idea.number = null;
+        }
+      });
+      byAge.forEach((idea) => {
+        if (!Number.isFinite(Number(idea.number)) || Number(idea.number) < 1) {
+          max += 1;
+          idea.number = max;
+        }
+      });
+      const after = state.ideas.map((idea) => String(idea.number || '')).join(',');
+      return before !== after;
+    }
+
+    function canDeleteIdea(idea) {
+      return (Date.now() - Number(idea.savedAt)) >= IDEA_PROTECTION_MS;
+    }
+
+    function getProtectionRemainingMs(idea) {
+      const remaining = IDEA_PROTECTION_MS - (Date.now() - Number(idea.savedAt));
+      return Math.max(0, remaining);
+    }
+
+    function formatRemainingTime(ms) {
+      const totalMinutes = Math.ceil(ms / (60 * 1000));
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      if (hours > 0) return `${hours}h ${minutes}m`;
+      return `${minutes}m`;
+    }
+
+    function getNextIdeaNumber() {
+      syncIdeaCounterFromIdeas();
+      const current = Number(localStorage.getItem(STORAGE_KEYS.ideaCounter) || 0);
+      const safeCurrent = Number.isFinite(current) && current > 0 ? current : 0;
+      const next = safeCurrent + 1;
+      localStorage.setItem(STORAGE_KEYS.ideaCounter, String(next));
+      return next;
+    }
+
+    function sortIdeas(ideas) {
+      const list = [...ideas];
+      switch (state.sortMode) {
+        case 'date-asc':
+          return list.sort((a, b) => a.savedAt - b.savedAt);
+        case 'title-asc':
+          return list.sort((a, b) => getIdeaTitle(a).localeCompare(getIdeaTitle(b)));
+        case 'title-desc':
+          return list.sort((a, b) => getIdeaTitle(b).localeCompare(getIdeaTitle(a)));
+        case 'date-desc':
+        default:
+          return list.sort((a, b) => b.savedAt - a.savedAt);
+      }
+    }
+
+    async function exportIdeas() {
+      if (state.ideas.length === 0) {
+        setSettingsStatus('No ideas to export.', 'warning');
+        return;
+      }
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        count: state.ideas.length,
+        ideas: state.ideas.map((idea) => ({
+          id: idea.id,
+          number: idea.number,
+          title: idea.title,
+          category: idea.category,
+          content: idea.content,
+          source: idea.source,
+          savedAt: idea.savedAt,
+          savedAtLabel: formatDate(idea.savedAt),
+          hasAudio: Boolean(idea.audio)
+        }))
+      };
+      const containsAudio = payload.ideas.some((idea) => idea.hasAudio);
+      let dataToExport = payload;
+      let fileName = `eureka-export-${Date.now()}.json`;
+      if (containsAudio) {
+        const pinHashStored = localStorage.getItem(STORAGE_KEYS.pinHash);
+        if (!pinHashStored) {
+          setSettingsStatus('Set a PIN in Settings before exporting recorded ideas.', 'warning');
+          return;
+        }
+        const pin = window.prompt('Enter PIN to export recorded ideas');
+        if (pin === null) return;
+        if (!/^\d{4,8}$/.test(pin.trim())) {
+          setSettingsStatus('PIN must be 4-8 digits.', 'warning');
+          return;
+        }
+        const candidateHash = await digestText(pin.trim());
+        if (candidateHash !== pinHashStored) {
+          setSettingsStatus('Incorrect PIN. Export canceled.', 'warning');
+          return;
+        }
+        const encrypted = await encryptPayload(payload, pin.trim());
+        dataToExport = {
+          encrypted: true,
+          format: 'eureka-export-v2',
+          requiresPin: true,
+          ...encrypted
+        };
+        fileName = `eureka-export-secure-${Date.now()}.json`;
+      }
+      const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+      if (containsAudio) {
+        setSettingsStatus('Secure export created. PIN is required to open.', 'success');
+      } else {
+        setSettingsStatus('Ideas exported.');
+      }
+    }
+
+    function updateSwitch(button, enabled) {
+      button.classList.toggle('on', Boolean(enabled));
+      button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    }
+
+    function updateSettingsUi() {
+      updateSwitch(el.voiceToggle, state.settings.voiceTrigger);
+      updateSwitch(el.shakeToggle, state.settings.shakeTrigger);
+      el.shakeSensitivity.value = String(state.settings.shakeSensitivity);
+      el.shakeValue.textContent = `Current threshold: ${state.settings.shakeSensitivity}`;
+      el.securityMode.value = state.settings.securityMode;
+      el.pinSetup.classList.toggle('hidden', state.settings.securityMode !== 'pin');
+    }
+
+    function setTrustStatus(msg, tone = 'success') {
+      if (!el.trustStatus) return;
+      el.trustStatus.textContent = msg;
+      el.trustStatus.classList.remove('warning', 'success');
+      el.trustStatus.classList.add(tone === 'warning' ? 'warning' : 'success');
+    }
+
+    function filteredIdeas() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = !q
+        ? state.ideas
+        : state.ideas.filter((idea) => {
+            const haystack = `${idea.title} ${idea.category} ${idea.content}`.toLowerCase();
+            return haystack.includes(q);
+          });
+      return sortIdeas(filtered);
+    }
+
+    function updateStatsView() {
+      const now = Date.now();
+      const total = state.ideas.length;
+      const textIdeas = state.ideas.filter((idea) => idea.source === 'text').length;
+      const voiceIdeas = state.ideas.filter((idea) => idea.source === 'voice').length;
+      const freshIdeas = state.ideas.filter((idea) => (now - Number(idea.savedAt)) <= IDEA_PROTECTION_MS).length;
+      const expiringSoon = state.ideas.filter((idea) => {
+        const age = now - Number(idea.savedAt);
+        const remaining = IDEA_PROTECTION_MS - age;
+        return remaining > 0 && remaining <= (60 * 60 * 1000);
+      }).length;
+      if (el.statsTotal) el.statsTotal.textContent = String(total);
+      if (el.statsText) el.statsText.textContent = String(textIdeas);
+      if (el.statsVoice) el.statsVoice.textContent = String(voiceIdeas);
+      if (el.statsFresh) el.statsFresh.textContent = String(freshIdeas);
+      if (el.statsExpiring) el.statsExpiring.textContent = String(expiringSoon);
+    }
+
+    async function deleteIdea(id) {
+      const target = state.ideas.find((idea) => idea.id === id);
+      if (!target) return;
+      if (!canDeleteIdea(target)) {
+        const remaining = formatRemainingTime(getProtectionRemainingMs(target));
+        setSettingsStatus(`Idea is protected for ${remaining} more.`, 'warning');
+        return;
+      }
+      const nextIdeas = state.ideas.filter((idea) => idea.id !== id);
+      if (nextIdeas.length === state.ideas.length) return;
+      state.ideas = nextIdeas;
+      await saveVault();
+      renderIdeas();
+      setSettingsStatus('Idea deleted.');
+    }
+
+    async function renameIdea(id) {
+      const target = state.ideas.find((idea) => idea.id === id);
+      if (!target) return;
+      const currentTitle = getIdeaTitle(target);
+      const nextTitle = window.prompt('Rename idea', currentTitle);
+      if (nextTitle === null) return;
+      const normalizedTitle = nextTitle.trim();
+      if (!normalizedTitle) {
+        setSettingsStatus('Name cannot be empty.', 'warning');
+        return;
+      }
+      target.title = normalizedTitle;
+      await saveVault();
+      renderIdeas();
+      setSettingsStatus('Idea renamed.');
+    }
+
+    async function editIdeaContent(id) {
+      const target = state.ideas.find((idea) => idea.id === id);
+      if (!target) return;
+      const nextContent = window.prompt('Edit idea content', target.content || '');
+      if (nextContent === null) return;
+      const clean = nextContent.trim();
+      if (!clean) {
+        setSettingsStatus('Content cannot be empty.', 'warning');
+        return;
+      }
+      target.content = clean;
+      if (!target.title || target.title === '[Untitled idea]') {
+        target.title = clean.split('\n')[0].trim().slice(0, 40) || '[Untitled idea]';
+      }
+      await saveVault();
+      renderIdeas();
+      setSettingsStatus('Idea details updated.');
+    }
+
+    function ideaCard(idea) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = getIdeaTitle(idea);
+      card.appendChild(title);
+
+      const preview = getIdeaPreview(idea);
+      if (preview && preview !== title.textContent) {
+        const previewText = document.createElement('p');
+        previewText.className = 'card-preview';
+        previewText.textContent = preview;
+        card.appendChild(previewText);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      const numberLabel = Number.isFinite(Number(idea.number)) ? `#${idea.number}` : '#-';
+      meta.textContent = `${numberLabel} - ${idea.category.toUpperCase()} - ${formatDate(idea.savedAt)}`;
+      card.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.className = 'card-rename';
+      renameBtn.textContent = 'Rename';
+      renameBtn.setAttribute('aria-label', 'Rename idea');
+      renameBtn.addEventListener('click', () => {
+        renameIdea(idea.id).catch(() => {
+          setSettingsStatus('Could not rename idea.', 'warning');
+        });
+      });
+      actions.appendChild(renameBtn);
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'card-rename';
+      editBtn.textContent = 'Edit';
+      editBtn.setAttribute('aria-label', 'Edit idea');
+      editBtn.addEventListener('click', () => {
+        editIdeaContent(idea.id).catch(() => {
+          setSettingsStatus('Could not edit idea.', 'warning');
+        });
+      });
+      actions.appendChild(editBtn);
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'card-delete';
+      const deletable = canDeleteIdea(idea);
+      deleteBtn.textContent = deletable ? 'Delete' : 'Protected';
+      deleteBtn.setAttribute('aria-label', 'Delete idea');
+      deleteBtn.disabled = !deletable;
+      deleteBtn.addEventListener('click', () => {
+        deleteIdea(idea.id).catch(() => {
+          setSettingsStatus('Could not delete idea.', 'warning');
+        });
+      });
+      actions.appendChild(deleteBtn);
+      card.appendChild(actions);
+
+      if (idea.audio) {
+        const player = document.createElement('audio');
+        player.controls = true;
+        player.src = idea.audio;
+        player.setAttribute('aria-label', 'Voice playback');
+        card.appendChild(player);
+      }
+
+      return card;
+    }
+
+    function renderIdeas() {
+      el.ideasList.innerHTML = '';
+      const list = filteredIdeas();
+      if (el.vaultCount) {
+        const total = state.ideas.length;
+        const shown = list.length;
+        el.vaultCount.textContent = shown === total ? `${total} ideas` : `${shown} of ${total} ideas`;
+      }
+      updateStatsView();
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tiny';
+        empty.textContent = 'No ideas yet. Capture one to get started.';
+        el.ideasList.appendChild(empty);
+        return;
+      }
+      list.forEach((idea) => el.ideasList.appendChild(ideaCard(idea)));
+    }
+
+    function setSettingsStatus(msg, tone = 'success') {
+      el.settingsStatus.textContent = msg;
+      el.settingsStatus.classList.remove('warning', 'success');
+      el.settingsStatus.classList.add(tone === 'warning' ? 'warning' : 'success');
+      if (msg) {
+        setTimeout(() => {
+          if (el.settingsStatus.textContent === msg) el.settingsStatus.textContent = '';
+        }, 2600);
+      }
+    }
+
+    function setCaptureStatus(msg) {
+      el.captureStatus.textContent = msg;
+    }
+
+    function closeAllPanels() {
+      [
+        el.leftPanel,
+        el.rightPanel,
+        el.bestPracticesPanel,
+        el.howToPanel,
+        el.statsPanel,
+        el.wakePanel
+      ].forEach((panel) => {
+        if (panel) panel.classList.remove('active');
+      });
+    }
+
+    function closeAllNavMenus() {
+      if (!el.navHubs) return;
+      el.navHubs.forEach((hub) => hub.classList.remove('open'));
+      if (!el.navTriggers) return;
+      el.navTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
+    }
+
+    function goHome() {
+      closeAllPanels();
+      closeAllNavMenus();
+      if (state.overlayOpen) {
+        closeCapture();
+      }
+    }
+
+    function navigateTo(destination) {
+      closeAllNavMenus();
+      switch (destination) {
+        case 'home':
+          goHome();
+          break;
+        case 'ideas':
+          openPanel(el.leftPanel);
+          break;
+        case 'settings':
+          openPanel(el.rightPanel);
+          break;
+        case 'practices':
+          openPanel(el.bestPracticesPanel);
+          break;
+        case 'howto':
+          openPanel(el.howToPanel);
+          break;
+        case 'stats':
+          updateStatsView();
+          openPanel(el.statsPanel);
+          break;
+        case 'wake':
+          openPanel(el.wakePanel);
+          break;
+        default:
+          goHome();
+      }
+    }
+
+    function openPanel(panel) {
+      if (!panel) return;
+      closeAllPanels();
+      panel.classList.add('active');
+    }
+
+    function closePanel(panel) {
+      if (!panel) return;
+      panel.classList.remove('active');
+    }
+
+    function openCapture(reason) {
+      if (state.isLocked) {
+        showUnlockOverlay();
+        return;
+      }
+      state.overlayOpen = true;
+      el.captureOverlay.classList.add('active');
+      setCaptureStatus(reason ? `Opened by ${reason}` : 'Ready to capture');
+      setTimeout(() => el.ideaInput.focus(), 50);
+    }
+
+    function closeCapture() {
+      stopAudioRecordingIfNeeded();
+      state.stopRecordingAfterDictation = false;
+      state.overlayOpen = false;
+      el.captureOverlay.classList.remove('active');
+      if (el.ideaTitleInput) el.ideaTitleInput.value = '';
+      if (el.ideaCategoryInput) el.ideaCategoryInput.value = 'general';
+      if (el.modeType) el.modeType.checked = true;
+      if (el.recordToggle) el.recordToggle.checked = false;
+      el.ideaInput.value = '';
+      setCaptureStatus('');
+      el.previewAudio.classList.add('hidden');
+      el.previewAudio.removeAttribute('src');
+      state.audioDataUrl = '';
+    }
+
+    async function persistIdea({ title, category, content, audio = '', source = 'text' }) {
+      const idea = normalizeIdea({
+        number: getNextIdeaNumber(),
+        title,
+        category,
+        content,
+        savedAt: Date.now(),
+        audio,
+        source
+      });
+      state.ideas.unshift(idea);
+      await saveVault();
+      renderIdeas();
+    }
+
+    async function saveIdea() {
+      const title = el.ideaTitleInput ? el.ideaTitleInput.value.trim() : '';
+      const category = el.ideaCategoryInput ? el.ideaCategoryInput.value : 'general';
+      const body = el.ideaInput.value.trim();
+      if (title.length > 40) {
+        setCaptureStatus('Title must be 40 characters or fewer.');
+        return;
+      }
+      if (!title && !body && !state.audioDataUrl) {
+        setCaptureStatus('Add text or record audio before saving.');
+        return;
+      }
+      const content = body || (state.audioDataUrl ? '[Voice note]' : title);
+      const finalTitle = title || String(content || '[Untitled idea]').split('\n')[0].trim();
+      await persistIdea({
+        title: finalTitle || '[Untitled idea]',
+        category,
+        content: content || '[Untitled idea]',
+        audio: state.audioDataUrl || '',
+        source: state.audioDataUrl ? 'voice' : 'text'
+      });
+      setCaptureStatus('Idea saved with timestamp.');
+      closeCapture();
+    }
+
+    async function saveSettings() {
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+
+      if (state.settings.securityMode === 'pin') {
+        const pin = el.pinInput.value.trim();
+        if (!/^\d{4,8}$/.test(pin)) {
+          setSettingsStatus('PIN must be 4-8 digits.', 'warning');
+          return;
+        }
+        const hash = await digestText(pin);
+        localStorage.setItem(STORAGE_KEYS.pinHash, hash);
+        state.pinSecret = pin;
+      } else if (state.settings.securityMode === 'none') {
+        localStorage.removeItem(STORAGE_KEYS.pinHash);
+        state.pinSecret = '';
+        state.isLocked = false;
+      }
+
+      if (state.settings.securityMode === 'biometric') {
+        const ok = await registerBiometricCredential();
+        if (!ok) {
+          setSettingsStatus('Biometric setup failed. Falling back to None.', 'warning');
+          state.settings.securityMode = 'none';
+          updateSettingsUi();
+          localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+        }
+      }
+
+      await saveVault();
+      applyLockState();
+      applyVoiceWake();
+      setSettingsStatus('Settings saved.');
+      setTrustStatus('Security preferences saved locally.', 'success');
+    }
+
+    function loadSettings() {
+      const raw = localStorage.getItem(STORAGE_KEYS.settings);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        state.settings = {
+          ...DEFAULT_SETTINGS,
+          ...parsed
+        };
+        if (!['none', 'pin', 'biometric'].includes(state.settings.securityMode)) {
+          state.settings.securityMode = 'none';
+        }
+        const sensitivity = Number(state.settings.shakeSensitivity);
+        if (!Number.isFinite(sensitivity)) {
+          state.settings.shakeSensitivity = DEFAULT_SETTINGS.shakeSensitivity;
+        } else {
+          state.settings.shakeSensitivity = Math.min(25, Math.max(6, Math.round(sensitivity)));
+        }
+      } catch (e) {
+        state.settings = { ...DEFAULT_SETTINGS };
+        setSettingsStatus('Settings were reset due to invalid local data.', 'warning');
+      }
+    }
+
+    function applyLockState() {
+      if (state.settings.securityMode === 'none') {
+        state.isLocked = false;
+        el.unlockOverlay.classList.remove('active');
+        return;
+      }
+      state.isLocked = true;
+      state.ideas = [];
+      renderIdeas();
+      showUnlockOverlay();
+    }
+
+    function showUnlockOverlay() {
+      if (state.settings.securityMode === 'none') return;
+      el.unlockOverlay.classList.add('active');
+      el.unlockPinInput.value = '';
+      el.unlockStatus.textContent = '';
+    }
+
+    function hideUnlockOverlay() {
+      el.unlockOverlay.classList.remove('active');
+      el.unlockStatus.textContent = '';
+    }
+
+    async function unlockWithPin() {
+      const pin = el.unlockPinInput.value.trim();
+      const hash = localStorage.getItem(STORAGE_KEYS.pinHash);
+      if (!hash) {
+        el.unlockStatus.textContent = 'No PIN configured.';
+        return;
+      }
+      const pinHash = await digestText(pin);
+      if (pinHash !== hash) {
+        el.unlockStatus.textContent = 'Incorrect PIN.';
+        return;
+      }
+      state.pinSecret = pin;
+      state.isLocked = false;
+      state.ideas = await loadVault();
+      const repaired = repairIdeaNumbers();
+      syncIdeaCounterFromIdeas();
+      if (repaired) {
+        await saveVault();
+      }
+      renderIdeas();
+      hideUnlockOverlay();
+      el.unlockStatus.textContent = '';
+    }
+
+    async function registerBiometricCredential() {
+      if (!window.PublicKeyCredential || !navigator.credentials) return false;
+      try {
+        const supported = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        if (!supported) return false;
+
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+        const created = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'Eureka' },
+            user: {
+              id: userId,
+              name: 'eureka-local-user',
+              displayName: 'Eureka User'
+            },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+            authenticatorSelection: { userVerification: 'required' },
+            timeout: 60000,
+            attestation: 'none'
+          }
+        });
+        if (!created || !created.rawId) return false;
+        localStorage.setItem(STORAGE_KEYS.webauthnId, b64Encode(new Uint8Array(created.rawId)));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function unlockWithBiometric() {
+      if (state.settings.securityMode !== 'biometric') {
+        el.unlockStatus.textContent = 'Biometric mode is not enabled.';
+        return;
+      }
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        el.unlockStatus.textContent = 'Biometric API unavailable on this browser.';
+        return;
+      }
+      const id = localStorage.getItem(STORAGE_KEYS.webauthnId);
+      if (!id) {
+        el.unlockStatus.textContent = 'No biometric credential found.';
+        return;
+      }
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{ type: 'public-key', id: b64Decode(id) }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        if (!assertion) throw new Error('No assertion');
+        state.isLocked = false;
+        state.ideas = await loadVault();
+        const repaired = repairIdeaNumbers();
+        syncIdeaCounterFromIdeas();
+        if (repaired) {
+          await saveVault();
+        }
+        renderIdeas();
+        hideUnlockOverlay();
+      } catch (e) {
+        el.unlockStatus.textContent = 'Biometric unlock failed.';
+      }
+    }
+
+    function getSpeechRecognition() {
+      return window.SpeechRecognition || window.webkitSpeechRecognition;
+    }
+
+    function setTriggerState(msg) {
+      if (el.triggerStatus) el.triggerStatus.textContent = msg;
+    }
+
+    function applyVoiceWake() {
+      const SR = getSpeechRecognition();
+      if (!SR) {
+        setTriggerState('Voice trigger unavailable in this browser.');
+        return;
+      }
+      if (!state.settings.voiceTrigger) {
+        if (state.wakeRecognition) {
+          try { state.wakeRecognition.stop(); } catch (e) {}
+        }
+        state.voiceWakeRunning = false;
+        setTriggerState('Voice trigger off.');
+        return;
+      }
+      if (!state.wakeRecognition) {
+        const rec = new SR();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = 'en-US';
+        rec.onresult = (event) => {
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const transcript = event.results[i][0].transcript.toLowerCase();
+            if (transcript.includes('eureka')) {
+              openCapture('voice wake phrase');
+              break;
+            }
+          }
+        };
+        rec.onerror = () => {
+          state.voiceWakeRunning = false;
+          setTriggerState('Voice trigger permission blocked or unavailable.');
+        };
+        rec.onend = () => {
+          if (state.settings.voiceTrigger && state.voiceWakeRunning) {
+            try { rec.start(); } catch (e) {}
+          }
+        };
+        state.wakeRecognition = rec;
+      }
+      try {
+        state.voiceWakeRunning = true;
+        state.wakeRecognition.start();
+        setTriggerState('Voice wake phrase listening: "Eureka".');
+      } catch (e) {
+        setTriggerState('Voice trigger waiting for microphone permission.');
+      }
+    }
+
+    function startDictation() {
+      const SR = getSpeechRecognition();
+      if (!SR) {
+        setCaptureStatus('Speech recognition not available in this browser.');
+        return false;
+      }
+      if (!state.dictateRecognition) {
+        const rec = new SR();
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.lang = 'en-US';
+        rec.onresult = (event) => {
+          let finalText = '';
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            finalText += event.results[i][0].transcript;
+          }
+          el.ideaInput.value = `${el.ideaInput.value} ${finalText}`.trim();
+        };
+        rec.onerror = () => {
+          setCaptureStatus('Could not transcribe voice input.');
+        };
+        rec.onend = () => {
+          if (state.stopRecordingAfterDictation && state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+            state.mediaRecorder.stop();
+          }
+          state.stopRecordingAfterDictation = false;
+          setCaptureStatus('Voice transcription complete.');
+        };
+        state.dictateRecognition = rec;
+      }
+      try {
+        state.dictateRecognition.start();
+        setCaptureStatus('Listening for voice-to-text...');
+        return true;
+      } catch (e) {
+        setCaptureStatus('Voice-to-text is busy, try again.');
+        return false;
+      }
+    }
+
+    async function toggleAudioRecording() {
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop();
+        return true;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setCaptureStatus('Microphone recording is unavailable in this browser.');
+        return false;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.audioChunks = [];
+        const recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = (event) => {
+          if (event.data.size > 0) state.audioChunks.push(event.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            state.audioDataUrl = reader.result;
+            el.previewAudio.src = state.audioDataUrl;
+            el.previewAudio.classList.remove('hidden');
+            setCaptureStatus('Audio captured. Save idea to keep playback.');
+            stream.getTracks().forEach((t) => t.stop());
+          };
+          reader.readAsDataURL(blob);
+        };
+        state.mediaRecorder = recorder;
+        recorder.start();
+        setCaptureStatus('Recording audio... tap again to stop.');
+        return true;
+      } catch (e) {
+        setCaptureStatus('Microphone access denied or unavailable.');
+        return false;
+      }
+    }
+
+    async function startAudioRecordingIfNeeded() {
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') return true;
+      return toggleAudioRecording();
+    }
+
+    function stopAudioRecordingIfNeeded() {
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop();
+      }
+    }
+
+    async function applyCaptureInputMode() {
+      const isTalkMode = Boolean(el.modeTalk && el.modeTalk.checked);
+      const shouldRecord = Boolean(el.recordToggle && el.recordToggle.checked);
+
+      if (!isTalkMode && !shouldRecord) {
+        el.ideaInput.focus();
+        setCaptureStatus('Type mode active.');
+        return;
+      }
+
+      if (isTalkMode && shouldRecord) {
+        const recordingStarted = await startAudioRecordingIfNeeded();
+        if (!recordingStarted) return;
+        state.stopRecordingAfterDictation = true;
+        const dictationStarted = startDictation();
+        if (!dictationStarted) {
+          state.stopRecordingAfterDictation = false;
+          stopAudioRecordingIfNeeded();
+          return;
+        }
+        setCaptureStatus('Talk-to-text + recording active.');
+        return;
+      }
+
+      if (isTalkMode) {
+        state.stopRecordingAfterDictation = false;
+        startDictation();
+        return;
+      }
+
+      if (shouldRecord) {
+        state.stopRecordingAfterDictation = false;
+        await toggleAudioRecording();
+      }
+    }
+
+    function onShake(event) {
+      if (!state.settings.shakeTrigger || state.isLocked) return;
+      const now = Date.now();
+      if (now - state.lastShakeAt < 250) return;
+      const a = event.accelerationIncludingGravity;
+      if (!a) return;
+      const magnitude = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+      if (magnitude >= state.settings.shakeSensitivity) {
+        state.lastShakeAt = now;
+        state.shakeHits = state.shakeHits.filter((t) => (now - t) <= 3500);
+        state.shakeHits.push(now);
+        const remaining = 3 - state.shakeHits.length;
+        if (remaining > 0) {
+          setTriggerState(`Shake ${remaining} more time${remaining === 1 ? '' : 's'} to wake.`);
+          return;
+        }
+        state.shakeHits = [];
+        setTriggerState('Eureka wake opened by 3-shake gesture.');
+        openCapture('shake x3 wake');
+      }
+    }
+
+    function setupEventHandlers() {
+      if (el.captureBtn) {
+        el.captureBtn.addEventListener('click', () => {
+          openCapture('home button');
+        });
+      }
+      if (el.navTriggers) {
+        el.navTriggers.forEach((trigger) => {
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const hub = trigger.closest('.nav-hub');
+            const nextOpen = !hub.classList.contains('open');
+            closeAllNavMenus();
+            if (nextOpen) {
+              hub.classList.add('open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      }
+
+      if (el.navLinks) {
+        el.navLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            navigateTo(link.dataset.nav || 'home');
+          });
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.nav-hub')) {
+          closeAllNavMenus();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeAllNavMenus();
+        }
+      });
+
+      el.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderIdeas();
+      });
+
+      if (el.sortSelect) {
+        el.sortSelect.addEventListener('change', (e) => {
+          state.sortMode = e.target.value;
+          renderIdeas();
+        });
+      }
+
+      if (el.exportBtn) {
+        el.exportBtn.addEventListener('click', () => {
+          exportIdeas().catch(() => {
+            setSettingsStatus('Could not export ideas.', 'warning');
+          });
+        });
+      }
+
+      el.voiceToggle.addEventListener('click', () => {
+        state.settings.voiceTrigger = !state.settings.voiceTrigger;
+        updateSettingsUi();
+        applyVoiceWake();
+      });
+
+      el.shakeToggle.addEventListener('click', () => {
+        state.settings.shakeTrigger = !state.settings.shakeTrigger;
+        updateSettingsUi();
+      });
+
+      el.shakeSensitivity.addEventListener('input', (e) => {
+        state.settings.shakeSensitivity = Number(e.target.value);
+        el.shakeValue.textContent = `Current threshold: ${state.settings.shakeSensitivity}`;
+      });
+
+      el.securityMode.addEventListener('change', (e) => {
+        state.settings.securityMode = e.target.value;
+        updateSettingsUi();
+      });
+
+      el.savePinBtn.addEventListener('click', async () => {
+        const pin = el.pinInput.value.trim();
+        if (!/^\d{4,8}$/.test(pin)) {
+          setSettingsStatus('PIN must be 4-8 digits.', 'warning');
+          return;
+        }
+        const hash = await digestText(pin);
+        localStorage.setItem(STORAGE_KEYS.pinHash, hash);
+        state.pinSecret = pin;
+        setSettingsStatus('PIN saved. Use Save Settings to apply lock mode.');
+      });
+
+      el.saveSettingsBtn.addEventListener('click', saveSettings);
+      if (el.saveWakeBtn) {
+        el.saveWakeBtn.addEventListener('click', saveSettings);
+      }
+      el.backToMainBtn.addEventListener('click', goHome);
+      if (el.applyInputBtn) {
+        el.applyInputBtn.addEventListener('click', () => {
+          applyCaptureInputMode().catch(() => {
+            setCaptureStatus('Could not start selected input mode.');
+          });
+        });
+      }
+      el.saveIdeaBtn.addEventListener('click', saveIdea);
+      el.unlockPinBtn.addEventListener('click', unlockWithPin);
+      el.unlockBioBtn.addEventListener('click', unlockWithBiometric);
+      el.ideaInput.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+          e.preventDefault();
+          saveIdea().catch(() => {
+            setCaptureStatus('Could not save idea.');
+          });
+        }
+      });
+
+      window.addEventListener('devicemotion', onShake);
+    }
+
+    async function bootstrap() {
+      loadSettings();
+      updateSettingsUi();
+      setupEventHandlers();
+
+      if (state.settings.securityMode === 'pin') {
+        state.pinSecret = '';
+        state.ideas = [];
+      } else {
+        ensureInstallSecret();
+        state.ideas = await loadVault();
+      }
+
+      const repaired = repairIdeaNumbers();
+      syncIdeaCounterFromIdeas();
+      if (repaired) {
+        await saveVault();
+      }
+      if (el.sortSelect) {
+        el.sortSelect.value = state.sortMode;
+      }
+      renderIdeas();
+      applyVoiceWake();
+      applyLockState();
+      if (state.vaultRecovered) {
+        setTrustStatus('Recovered from corrupted local data. Vault reset safely.', 'warning');
+      } else {
+        setTrustStatus('Ready. Local-only vault active.', 'success');
+      }
+
+      window.setInterval(() => {
+        if (state.isLocked) return;
+        renderIdeas();
+      }, 60 * 1000);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+android/.gradle/
+android/build/
+src-tauri/target/
+dist/
+build/

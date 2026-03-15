@@ -1,0 +1,58 @@
+{
+  "name": "eureka-app",
+  "version": "1.0.0",
+  "description": "Eureka - Premium Idea Capture. Honor the spark within.",
+  "author": "[YOUR_NAME]",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "[YOUR_REPO_URL]"
+  },
+  "keywords": [
+    "idea-capture",
+    "notes",
+    "productivity",
+    "voice-recognition",
+    "desktop-app",
+    "tauri",
+    "encryption",
+    "privacy"
+  ],
+  "scripts": {
+    "tauri": "bash ./scripts/run-tauri.sh",
+    "dev": "npm run tauri -- dev",
+    "build": "npm run tauri -- build",
+    "build:mac": "npm run tauri -- build --target universal-apple-darwin",
+    "build:win": "npm run tauri -- build --target x86_64-pc-windows-msvc",
+    "build:linux": "npm run tauri -- build --target x86_64-unknown-linux-gnu",
+    "mobile:prepare": "bash ./scripts/prepare-mobile-web.sh",
+    "mobile:add:android": "npm run mobile:prepare && bash ./scripts/run-cap.sh add android",
+    "mobile:sync": "npm run mobile:prepare && bash ./scripts/run-cap.sh sync android",
+    "mobile:open:android": "bash ./scripts/run-cap.sh open android",
+    "mobile:run:android": "npm run mobile:prepare && bash ./scripts/run-cap.sh run android",
+    "open:governance": "code -r OPEN_ME_FIRST.md GOVERNANCE.md SPEC.md MVP.md CHECKLIST.md DECISIONS.md IDEAS_BACKLOG.md",
+    "open:governance:help": "node -e \"console.log('Open these files: OPEN_ME_FIRST.md, GOVERNANCE.md, SPEC.md, MVP.md, CHECKLIST.md, DECISIONS.md, IDEAS_BACKLOG.md')\"",
+    "open:project": "code -r .",
+    "test": "node -e \"console.log('No tests configured yet. Run: npm run open:governance')\"",
+    "lint": "echo \"No linter configured\" && exit 0",
+    "clean": "rm -rf target/ dist/ build/"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@tauri-apps/cli": "^1.6.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "main": "app.js",
+  "directories": {
+    "doc": "docs"
+  }
+}

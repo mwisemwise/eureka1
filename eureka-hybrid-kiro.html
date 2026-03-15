@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eureka</title>
+    <meta name="description" content="Premium idea capture application">
+    <style>
+/* Desktop app optimizations */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+button, input, textarea, select {
+  -webkit-app-region: no-drag;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-secondary: #64748b;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-hover: #334155;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+}
+
+.front-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+  width: 100%;
+  max-width: 500px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.brand-title {
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--spacing-md);
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+}
+
+.brand-tagline {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--spacing-sm);
+}
+
+.brand-hint {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  margin-top: var(--spacing-xs);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: 18px 32px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  width: 100%;
+}
+
+.btn-capture {
+  min-height: 90px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--spacing-xl);
+}
+
+.btn-capture:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6);
+}
+
+.btn-capture:active {
+  transform: translateY(-2px);
+}
+
+.nav-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+}
+
+.page-header .nav-container {
+  position: absolute;
+  right: 0;
+  width: auto;
+  margin-top: 0;
+}
+
+.btn-navigate {
+  min-width: 160px;
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.5);
+  color: var(--color-text-muted);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  backdrop-filter: blur(10px);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.btn-navigate:hover {
+  background: rgba(30, 41, 59, 0.8);
+  color: var(--color-text);
+  border-color: var(--color-secondary);
+  opacity: 1;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--spacing-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  min-width: 200px;
+  z-index: 100;
+}
+
+.nav-container:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--color-text);
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.nav-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown-item:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-primary);
+  padding-left: 24px;
+}
+
+.page {
+  width: 100%;
+  max-width: 600px;
+  padding: var(--spacing-lg);
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  min-height: 50px;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  flex: 1;
+  text-align: center;
+  padding: 0 140px;
+}
+
+.btn-back {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  transition: color 0.2s ease;
+  position: absolute;
+  left: 0;
+}
+
+.btn-back:hover {
+  color: var(--color-text);
+}
+
+.idea-input {
+  width: 100%;
+  padding: var(--spacing-lg);
+  font-size: 1.125rem;
+  font-family: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  resize: vertical;
+  min-height: 200px;
+  margin-bottom: var(--spacing-md);
+  transition: all 0.3s ease;
+  line-height: 1.6;
+}
+
+.idea-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.idea-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.idea-title-input {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-xs);
+  transition: all 0.3s ease;
+}
+
+.idea-title-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.idea-title-input.error {
+  border-color: var(--color-danger);
+}
+
+.idea-title-input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.error-message {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-xs);
+}
+
+.voice-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.input-mode-toggles {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.toggle-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-text);
+  user-select: none;
+}
+
+.toggle-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.toggle-option span {
+  font-weight: 500;
+}
+
+.btn-voice {
+  flex: 1;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  min-height: 48px;
+  font-size: 0.875rem;
+}
+
+.btn-voice:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.audio-preview {
+  width: 100%;
+  margin-bottom: var(--spacing-md);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  box-shadow: var(--shadow-md);
+  min-height: 56px;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+
+.sort-controls label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sort-select {
+  flex: 1;
+  min-width: 150px;
+  padding: var(--spacing-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-select:hover {
+  border-color: var(--color-secondary);
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.btn-export {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  min-height: 40px;
+  font-size: 0.875rem;
+  padding: 10px 20px;
+  width: auto;
+}
+
+.btn-export:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-secondary);
+}
+
+.ideas-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.idea-card {
+  background: var(--color-surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-border);
+}
+
+.idea-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-secondary);
+}
+
+.idea-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.idea-number {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.idea-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.3;
+}
+
+.idea-date {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.idea-content {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.idea-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.delete-btn {
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.delete-btn:hover {
+  background: var(--color-danger-hover);
+  transform: translateY(-1px);
+}
+
+.protection-notice {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  padding: 10px 16px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-muted);
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.3;
+}
+
+.empty-state-text {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-state-hint {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.pin-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  width: 100%;
+  max-width: 400px;
+}
+
+.pin-input {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 1.5rem;
+  font-family: monospace;
+  text-align: center;
+  letter-spacing: 0.5em;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.pin-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.pin-input.error {
+  border-color: var(--color-danger);
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.pin-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.pin-error {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.celebration-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.celebration-content {
+  text-align: center;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.celebration-overlay.show .celebration-content {
+  transform: scale(1);
+}
+
+.celebration-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  animation: sparkle 0.6s ease;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(-10deg); }
+  50% { transform: scale(1.1) rotate(10deg); }
+  75% { transform: scale(1.2) rotate(-5deg); }
+}
+
+.celebration-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.celebration-submessage {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.settings-section {
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-md);
+}
+
+.settings-section label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.settings-section input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.settings-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.settings-description {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.settings-status {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--spacing-md);
+}
+
+.best-practices-content {
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.best-practices-content h3 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.best-practices-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.best-practices-content li {
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .brand-title {
+    font-size: 3.5rem;
+  }
+  
+  .btn-capture {
+    min-height: 70px;
+    font-size: 1.25rem;
+  }
+  
+  .nav-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-nav {
+    width: 100%;
+  }
+  
+  .voice-controls {
+    flex-direction: column;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="app">
+      <!-- PIN Screen -->
+      <div id="pinScreen" class="pin-screen hidden">
+        <div class="brand">
+          <h1 class="brand-title">Eureka</h1>
+          <p class="brand-tagline">Honor the spark within</p>
+        </div>
+        <div id="pinMessage" class="pin-message"></div>
+        <input 
+          type="password" 
+          id="pinInput" 
+          class="pin-input"
+          placeholder="••••"
+          maxlength="6"
+          inputmode="numeric"
+          pattern="[0-9]*"
+        />
+        <div id="pinError" class="pin-error hidden"></div>
+        <button id="pinSubmitBtn" class="btn btn-primary">Enter</button>
+      </div>
+
+      <!-- Front Page -->
+      <div id="frontPage" class="front-page">
+        <div class="brand">
+          <h1 class="brand-title">Eureka</h1>
+          <p class="brand-tagline">Honor the spark within</p>
+          <p class="brand-hint">💡 Say "Eureka" or shake your phone to capture instantly</p>
+        </div>
+        
+        <button id="captureBtn" class="btn btn-capture">Capture Idea</button>
+        
+        <div class="nav-container">
+          <button class="btn-navigate">Navigate</button>
+          <div class="nav-dropdown">
+            <button id="viewIdeasBtn" class="nav-dropdown-item">Visit Ideas</button>
+            <button id="settingsBtn" class="nav-dropdown-item">Settings</button>
+            <button id="bestPracticesBtn" class="nav-dropdown-item">Best Practices</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capture Page -->
+      <div id="capturePage" class="page hidden">
+        <header class="page-header">
+          <button id="backFromCapture" class="btn-back">← Back to Main</button>
+          <h2 class="page-title">New Idea</h2>
+        </header>
+        
+        <input 
+          type="text" 
+          id="ideaTitle" 
+          class="idea-title-input"
+          placeholder="Title (optional, max 10 chars)"
+          maxlength="10"
+          aria-label="Idea title"
+        />
+        <div id="titleError" class="error-message hidden" role="alert"></div>
+        
+        <input 
+          type="text" 
+          id="ideaCategory" 
+          class="idea-title-input"
+          placeholder="Category (optional)"
+          maxlength="20"
+          aria-label="Idea category"
+          style="margin-bottom: 16px;"
+        />
+        
+        <textarea 
+          id="ideaInput" 
+          class="idea-input"
+          placeholder="What's your idea?"
+          rows="8"
+          aria-label="Idea content"
+        ></textarea>
+        
+        <div class="input-mode-toggles">
+          <label class="toggle-option">
+            <input type="checkbox" id="talkToTextToggle" />
+            <span>🎤 Talk-to-Text</span>
+          </label>
+          <label class="toggle-option">
+            <input type="checkbox" id="recordToggle" />
+            <span>🔴 Record Audio</span>
+          </label>
+        </div>
+        
+        <audio id="audioPreview" class="audio-preview hidden" controls></audio>
+        
+        <button id="saveIdeaBtn" class="btn btn-primary">
+          Save Idea
+          <span style="opacity: 0.6; font-size: 0.75rem; margin-left: 8px;">⌘↵</span>
+        </button>
+      </div>
+
+      <!-- Ideas Page -->
+      <div id="ideasPage" class="page hidden">
+        <header class="page-header">
+          <button id="backFromIdeas" class="btn-back">← Back</button>
+          <h2 class="page-title">Your Ideas</h2>
+          <div class="nav-container">
+            <button class="btn-navigate" style="min-width: 120px; min-height: 36px; padding: 8px 16px; font-size: 0.85rem;">Navigate</button>
+            <div class="nav-dropdown">
+              <button id="navToCapture1" class="nav-dropdown-item">Capture Idea</button>
+              <button id="navToSettings1" class="nav-dropdown-item">Settings</button>
+              <button id="navToBestPractices1" class="nav-dropdown-item">Best Practices</button>
+              <button id="navToHome1" class="nav-dropdown-item">Home</button>
+            </div>
+          </div>
+        </header>
+        <div class="sort-controls">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="title-asc">Title A-Z</option>
+            <option value="title-desc">Title Z-A</option>
+          </select>
+          <button id="exportBtn" class="btn btn-export">Export</button>
+        </div>
+        <div id="ideasList" class="ideas-list"></div>
+      </div>
+
+      <!-- Settings Page -->
+      <div id="settingsPage" class="page hidden">
+        <header class="page-header">
+          <button id="backFromSettings" class="btn-back">← Back</button>
+          <h2 class="page-title">Settings</h2>
+          <div class="nav-container">
+            <button class="btn-navigate" style="min-width: 120px; min-height: 36px; padding: 8px 16px; font-size: 0.85rem;">Navigate</button>
+            <div class="nav-dropdown">
+              <button id="navToCapture2" class="nav-dropdown-item">Capture Idea</button>
+              <button id="navToIdeas2" class="nav-dropdown-item">Visit Ideas</button>
+              <button id="navToBestPractices2" class="nav-dropdown-item">Best Practices</button>
+              <button id="navToHome2" class="nav-dropdown-item">Home</button>
+            </div>
+          </div>
+        </header>
+        <div class="settings-section">
+          <label>
+            <div>
+              <div class="settings-title">Password Protect Ideas</div>
+              <div class="settings-description">Require PIN to view your ideas</div>
+            </div>
+            <input type="checkbox" id="pinToggle">
+          </label>
+        </div>
+        <div id="pinSetupSection" class="settings-section hidden">
+          <label style="font-size: 0.875rem; color: var(--color-text-muted); display: block; margin-bottom: 8px;">Set 4-6 digit PIN</label>
+          <input 
+            type="password" 
+            id="newPinInput" 
+            class="pin-input"
+            placeholder="Enter PIN"
+            maxlength="6"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            style="margin-bottom: 16px;"
+          />
+          <button id="savePinBtn" class="btn btn-primary">Save PIN</button>
+        </div>
+        <div id="settingsStatus" class="settings-status"></div>
+      </div>
+
+      <!-- Best Practices Page -->
+      <div id="bestPracticesPage" class="page hidden">
+        <header class="page-header">
+          <button id="backFromBestPractices" class="btn-back">← Back</button>
+          <h2 class="page-title">Best Practices</h2>
+          <div class="nav-container">
+            <button class="btn-navigate" style="min-width: 120px; min-height: 36px; padding: 8px 16px; font-size: 0.85rem;">Navigate</button>
+            <div class="nav-dropdown">
+              <button id="navToCapture3" class="nav-dropdown-item">Capture Idea</button>
+              <button id="navToIdeas3" class="nav-dropdown-item">Visit Ideas</button>
+              <button id="navToSettings3" class="nav-dropdown-item">Settings</button>
+              <button id="navToHome3" class="nav-dropdown-item">Home</button>
+            </div>
+          </div>
+        </header>
+        <div class="best-practices-content">
+          <h3>Capture Ideas Effectively</h3>
+          <ul>
+            <li>📝 Capture in under 10 seconds, refine later</li>
+            <li>🏷️ Use short, searchable names for high-volume capture</li>
+            <li>🎤 Keep voice notes and text together when context matters</li>
+            <li>⚡ Use wake word "Eureka" for hands-free capture</li>
+            <li>📱 Shake your device to quickly open capture</li>
+            <li>🔒 Enable PIN protection for sensitive ideas</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Celebration Overlay -->
+      <div id="celebrationOverlay" class="celebration-overlay">
+        <div class="celebration-content">
+          <div class="celebration-icon">✨</div>
+          <div class="celebration-message" id="celebrationMessage"></div>
+          <div class="celebration-submessage">Spark honored</div>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+// Encryption utilities
+function b64Encode(bytes) {
+  let binary = '';
+  const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const chunk = 0x8000;
+  for (let i = 0; i < arr.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, arr.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function b64Decode(str) {
+  const binary = atob(str);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    out[i] = binary.charCodeAt(i);
+  }
+  return out;
+}
+
+async function digestText(text) {
+  const enc = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest('SHA-256', enc);
+  return b64Encode(new Uint8Array(hash));
+}
+
+function ensureInstallSecret() {
+  let secret = localStorage.getItem('eureka_install_secret');
+  if (!secret) {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    secret = b64Encode(bytes);
+    localStorage.setItem('eureka_install_secret', secret);
+  }
+  return secret;
+}
+
+async function deriveAesKey(secret) {
+  const salt = new TextEncoder().encode('eureka-hybrid-salt-v1');
+  const baseKey = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    'PBKDF2',
+    false,
+    ['deriveKey']
+  );
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptPayload(obj, secret) {
+  const iv = new Uint8Array(12);
+  crypto.getRandomValues(iv);
+  const key = await deriveAesKey(secret);
+  const plain = new TextEncoder().encode(JSON.stringify(obj));
+  const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
+  return {
+    iv: b64Encode(iv),
+    data: b64Encode(new Uint8Array(cipher))
+  };
+}
+
+async function decryptPayload(payload, secret) {
+  const key = await deriveAesKey(secret);
+  const iv = b64Decode(payload.iv);
+  const enc = b64Decode(payload.data);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, enc);
+  const text = new TextDecoder().decode(plain);
+  return JSON.parse(text);
+}
+
+// DOM Elements
+const pinScreen = document.getElementById("pinScreen");
+const pinInput = document.getElementById("pinInput");
+const pinMessage = document.getElementById("pinMessage");
+const pinError = document.getElementById("pinError");
+const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+
+const frontPage = document.getElementById("frontPage");
+const capturePage = document.getElementById("capturePage");
+const ideasPage = document.getElementById("ideasPage");
+const settingsPage = document.getElementById("settingsPage");
+const bestPracticesPage = document.getElementById("bestPracticesPage");
+
+const captureBtn = document.getElementById("captureBtn");
+const viewIdeasBtn = document.getElementById("viewIdeasBtn");
+const settingsBtn = document.getElementById("settingsBtn");
+const bestPracticesBtn = document.getElementById("bestPracticesBtn");
+
+const backFromCapture = document.getElementById("backFromCapture");
+const backFromIdeas = document.getElementById("backFromIdeas");
+const backFromSettings = document.getElementById("backFromSettings");
+const backFromBestPractices = document.getElementById("backFromBestPractices");
+
+const saveIdeaBtn = document.getElementById("saveIdeaBtn");
+const ideaTitle = document.getElementById("ideaTitle");
+const ideaInput = document.getElementById("ideaInput");
+const ideasList = document.getElementById("ideasList");
+const titleError = document.getElementById("titleError");
+const sortSelect = document.getElementById("sortSelect");
+const exportBtn = document.getElementById("exportBtn");
+const celebrationOverlay = document.getElementById("celebrationOverlay");
+const celebrationMessage = document.getElementById("celebrationMessage");
+
+const dictateBtn = document.getElementById("dictateBtn");
+const recordBtn = document.getElementById("recordBtn");
+const audioPreview = document.getElementById("audioPreview");
+
+const pinToggle = document.getElementById("pinToggle");
+const pinSetupSection = document.getElementById("pinSetupSection");
+const newPinInput = document.getElementById("newPinInput");
+const savePinBtn = document.getElementById("savePinBtn");
+const settingsStatus = document.getElementById("settingsStatus");
+
+// State
+let currentSort = 'date-desc';
+let isAuthenticated = false;
+let pinSecret = '';
+let pinEnabled = false;
+let mediaRecorder = null;
+let audioChunks = [];
+let audioDataUrl = '';
+let dictateRecognition = null;
+let wakeRecognition = null;
+let lastShakeTime = 0;
+
+// PIN Functions
+function hashPIN(pin) {
+  let hash = 0;
+  for (let i = 0; i < pin.length; i++) {
+    const char = pin.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash;
+  }
+  return hash.toString();
+}
+
+function isPinEnabled() {
+  return localStorage.getItem("eureka_pin_enabled") === "true";
+}
+
+function createPIN(pin) {
+  try {
+    const hashed = hashPIN(pin);
+    localStorage.setItem("eureka_pin", hashed);
+    localStorage.setItem("eureka_pin_enabled", "true");
+    pinEnabled = true;
+    return true;
+  } catch (e) {
+    console.error("Failed to create PIN:", e);
+    return false;
+  }
+}
+
+function disablePIN() {
+  localStorage.removeItem("eureka_pin");
+  localStorage.setItem("eureka_pin_enabled", "false");
+  pinEnabled = false;
+  pinSecret = '';
+  isAuthenticated = false;
+}
+
+function verifyPIN(pin) {
+  try {
+    const stored = localStorage.getItem("eureka_pin");
+    const hashed = hashPIN(pin);
+    return stored === hashed;
+  } catch (e) {
+    console.error("Failed to verify PIN:", e);
+    return false;
+  }
+}
+
+function showPINError(message) {
+  pinError.textContent = message;
+  pinError.classList.remove("hidden");
+  pinInput.classList.add("error");
+  setTimeout(() => {
+    pinInput.classList.remove("error");
+  }, 300);
+}
+
+function clearPINError() {
+  pinError.classList.add("hidden");
+  pinInput.classList.remove("error");
+}
+
+function initPINScreen() {
+  pinMessage.textContent = "Enter your PIN to view ideas";
+  pinInput.value = "";
+  pinInput.focus();
+  clearPINError();
+}
+
+async function handlePINSubmit() {
+  const pin = pinInput.value.trim();
+  
+  if (pin.length < 4 || pin.length > 6) {
+    showPINError("PIN must be 4-6 digits");
+    return;
+  }
+  
+  if (!/^\d+$/.test(pin)) {
+    showPINError("PIN must contain only numbers");
+    return;
+  }
+  
+  if (verifyPIN(pin)) {
+    pinSecret = pin;
+    isAuthenticated = true;
+    showPage(ideasPage);
+    await renderIdeas();
+  } else {
+    showPINError("Incorrect PIN");
+    pinInput.value = "";
+  }
+}
+
+// Page Navigation
+function showPage(page) {
+  pinScreen.classList.add("hidden");
+  frontPage.classList.add("hidden");
+  capturePage.classList.add("hidden");
+  ideasPage.classList.add("hidden");
+  settingsPage.classList.add("hidden");
+  bestPracticesPage.classList.add("hidden");
+  page.classList.remove("hidden");
+}
+
+function showFrontPage() {
+  showPage(frontPage);
+}
+
+function showCapturePage() {
+  showPage(capturePage);
+  ideaTitle.value = "";
+  document.getElementById("ideaCategory").value = "";
+  ideaInput.value = "";
+  titleError.classList.add("hidden");
+  ideaTitle.classList.remove("error");
+  saveIdeaBtn.disabled = false;
+  audioPreview.classList.add("hidden");
+  audioDataUrl = '';
+  talkToTextToggle.checked = false;
+  recordToggle.checked = false;
+  ideaInput.focus();
+}
+
+function showIdeasPage() {
+  if (pinEnabled && !isAuthenticated) {
+    initPINScreen();
+    showPage(pinScreen);
+  } else {
+    showPage(ideasPage);
+    renderIdeas();
+  }
+}
+
+// Wake Word Recognition
+function initWakeWord() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    console.log('Speech recognition not supported');
+    return;
+  }
+
+  wakeRecognition = new SpeechRecognition();
+  wakeRecognition.continuous = true;
+  wakeRecognition.interimResults = true;
+  wakeRecognition.lang = 'en-US';
+
+  wakeRecognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript.toLowerCase();
+      if (transcript.includes('eureka')) {
+        console.log('Wake word detected!');
+        showCapturePage();
+        break;
+      }
+    }
+  };
+
+  wakeRecognition.onerror = (event) => {
+    console.log('Wake word error:', event.error);
+    if (event.error === 'no-speech') {
+      // Restart on no-speech
+      setTimeout(() => {
+        try {
+          wakeRecognition.start();
+        } catch (e) {
+          // Already started
+        }
+      }, 1000);
+    }
+  };
+
+  wakeRecognition.onend = () => {
+    // Auto-restart
+    setTimeout(() => {
+      try {
+        wakeRecognition.start();
+      } catch (e) {
+        // Already started
+      }
+    }, 1000);
+  };
+
+  try {
+    wakeRecognition.start();
+    console.log('Wake word listening started');
+  } catch (e) {
+    console.log('Could not start wake word:', e);
+  }
+}
+
+// Shake to Wake
+function initShakeToWake() {
+  if (!window.DeviceMotionEvent) {
+    console.log('Device motion not supported');
+    return;
+  }
+
+  window.addEventListener('devicemotion', (event) => {
+    const acc = event.accelerationIncludingGravity;
+    if (!acc) return;
+
+    const magnitude = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+    const threshold = 25; // Adjust sensitivity
+    const now = Date.now();
+
+    if (magnitude > threshold && now - lastShakeTime > 1000) {
+      lastShakeTime = now;
+      console.log('Shake detected!');
+      showCapturePage();
+    }
+  });
+
+  console.log('Shake to wake initialized');
+}
+
+// Ideas Management
+async function getIdeas() {
+  try {
+    const data = localStorage.getItem("eureka_ideas_enc");
+    if (!data) return [];
+    
+    const payload = JSON.parse(data);
+    const secret = pinSecret || ensureInstallSecret();
+    
+    const decrypted = await decryptPayload(payload, secret);
+    if (!Array.isArray(decrypted.ideas)) return [];
+    
+    return decrypted.ideas.filter(idea => {
+      return idea && 
+             typeof idea === 'object' &&
+             idea.id &&
+             typeof idea.content === 'string' &&
+             typeof idea.createdAt === 'number' &&
+             !isNaN(idea.createdAt);
+    }).map(idea => ({
+      id: String(idea.id),
+      number: typeof idea.number === 'number' ? idea.number : null,
+      title: idea.title && typeof idea.title === 'string' ? idea.title : null,
+      content: String(idea.content),
+      audio: idea.audio || '',
+      createdAt: Number(idea.createdAt)
+    }));
+  } catch (e) {
+    console.error("Failed to load ideas:", e);
+    return [];
+  }
+}
+
+async function saveIdeas(ideas) {
+  try {
+    const secret = pinSecret || ensureInstallSecret();
+    const enc = await encryptPayload({ ideas }, secret);
+    localStorage.setItem("eureka_ideas_enc", JSON.stringify(enc));
+    return true;
+  } catch (e) {
+    console.error("Failed to save ideas:", e);
+    alert("Storage full or unavailable. Cannot save idea.");
+    return false;
+  }
+}
+
+function getNextIdeaNumber() {
+  try {
+    const counter = parseInt(localStorage.getItem("ideaCounter") || "0", 10);
+    return isNaN(counter) ? 1 : counter + 1;
+  } catch (e) {
+    console.error("Failed to read counter:", e);
+    return 1;
+  }
+}
+
+function incrementIdeaCounter() {
+  const counter = getNextIdeaNumber();
+  try {
+    localStorage.setItem("ideaCounter", counter.toString());
+  } catch (e) {
+    console.error("Failed to save counter:", e);
+  }
+  return counter;
+}
+
+function validateTitle(title) {
+  if (!title) return Promise.resolve({ valid: true, error: "" });
+  
+  if (title.length > 10) {
+    return Promise.resolve({ valid: false, error: "Max 10 characters" });
+  }
+  
+  if (title.includes(" ")) {
+    return Promise.resolve({ valid: false, error: "No spaces allowed" });
+  }
+  
+  if (!/^[a-zA-Z0-9]+$/.test(title)) {
+    return Promise.resolve({ valid: false, error: "Letters and numbers only" });
+  }
+  
+  return getIdeas().then(ideas => {
+    const duplicate = ideas.find(idea => 
+      idea.title && idea.title.toLowerCase() === title.toLowerCase()
+    );
+    if (duplicate) {
+      return { valid: false, error: "Title already exists" };
+    }
+    return { valid: true, error: "" };
+  });
+}
+
+function showTitleError(message) {
+  titleError.textContent = message;
+  titleError.classList.remove("hidden");
+  ideaTitle.classList.add("error");
+  saveIdeaBtn.disabled = true;
+}
+
+function clearTitleError() {
+  titleError.classList.add("hidden");
+  ideaTitle.classList.remove("error");
+  saveIdeaBtn.disabled = false;
+}
+
+function formatDateTime(timestamp) {
+  try {
+    if (!timestamp || typeof timestamp !== 'number' || isNaN(timestamp)) {
+      return 'Unknown date';
+    }
+    const date = new Date(timestamp);
+    if (isNaN(date.getTime())) {
+      return 'Invalid date';
+    }
+    const dateStr = date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: 'numeric'
+    });
+    const timeStr = date.toLocaleTimeString('en-US', { 
+      hour: 'numeric', 
+      minute: '2-digit',
+      hour12: true
+    });
+    return `${dateStr} at ${timeStr}`;
+  } catch (e) {
+    console.error("Date formatting error:", e);
+    return 'Unknown date';
+  }
+}
+
+function sortIdeas(ideas, sortType) {
+  if (!Array.isArray(ideas)) return [];
+  const sorted = [...ideas];
+  
+  try {
+    switch(sortType) {
+      case 'date-desc':
+        return sorted.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      case 'date-asc':
+        return sorted.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      case 'title-asc':
+        return sorted.sort((a, b) => {
+          const aTitle = (a.title || '').toLowerCase();
+          const bTitle = (b.title || '').toLowerCase();
+          if (!aTitle) return 1;
+          if (!bTitle) return -1;
+          return aTitle.localeCompare(bTitle);
+        });
+      case 'title-desc':
+        return sorted.sort((a, b) => {
+          const aTitle = (a.title || '').toLowerCase();
+          const bTitle = (b.title || '').toLowerCase();
+          if (!aTitle) return 1;
+          if (!bTitle) return -1;
+          return bTitle.localeCompare(aTitle);
+        });
+      default:
+        return sorted;
+    }
+  } catch (e) {
+    console.error("Sort error:", e);
+    return sorted;
+  }
+}
+
+async function renderIdeas() {
+  try {
+    const ideas = await getIdeas();
+    
+    if (!Array.isArray(ideas) || ideas.length === 0) {
+      ideasList.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">💡</div>
+          <p class="empty-state-text">No ideas yet</p>
+          <p class="empty-state-hint">Capture your first spark</p>
+        </div>
+      `;
+      return;
+    }
+    
+    const sortedIdeas = sortIdeas(ideas, currentSort);
+    ideasList.innerHTML = "";
+
+    sortedIdeas.forEach((idea) => {
+      if (!idea || !idea.id) return;
+      
+      const card = document.createElement("div");
+      card.className = "idea-card";
+
+      const createdAt = idea.createdAt || Date.now();
+      const hoursSinceCreated = (Date.now() - createdAt) / (1000 * 60 * 60);
+      const canDelete = hoursSinceCreated >= 24;
+
+      let actionHTML = '';
+      if (canDelete) {
+        actionHTML = `<button class="delete-btn" data-id="${escapeHtml(idea.id)}">Delete</button>`;
+      } else {
+        const protectionEndTime = createdAt + (24 * 60 * 60 * 1000);
+        const protectionDate = new Date(protectionEndTime);
+        const protectionStr = protectionDate.toLocaleDateString('en-US', { 
+          month: 'short', 
+          day: 'numeric', 
+          year: 'numeric'
+        });
+        const protectionTime = protectionDate.toLocaleTimeString('en-US', { 
+          hour: 'numeric', 
+          minute: '2-digit',
+          hour12: true
+        });
+        actionHTML = `<div class="protection-notice">Protected until ${protectionStr} at ${protectionTime}</div>`;
+      }
+
+      const ideaNumber = typeof idea.number === 'number' ? idea.number : '?';
+      const titleHTML = idea.title 
+        ? `<div class="idea-name">${escapeHtml(idea.title)}</div>` 
+        : '';
+      const content = idea.content || '[No content]';
+
+      card.innerHTML = `
+        <div class="idea-meta">
+          <div class="idea-number">Idea #${ideaNumber}</div>
+          ${titleHTML}
+          <span class="idea-date">${formatDateTime(createdAt)}</span>
+        </div>
+        <div class="idea-content">${escapeHtml(content)}</div>
+        ${idea.audio ? `<audio controls src="${idea.audio}" style="width: 100%; margin-bottom: 16px;"></audio>` : ''}
+        <div class="idea-actions">
+          ${actionHTML}
+        </div>
+      `;
+
+      ideasList.appendChild(card);
+    });
+
+    attachDeleteHandlers();
+  } catch (e) {
+    console.error("Render error:", e);
+    ideasList.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">⚠️</div>
+        <p class="empty-state-text">Error loading ideas</p>
+      </div>
+    `;
+  }
+}
+
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  const div = document.createElement('div');
+  div.textContent = String(text);
+  return div.innerHTML;
+}
+
+async function attachDeleteHandlers() {
+  try {
+    document.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-id");
+        if (!id) return;
+        
+        let ideas = await getIdeas();
+        const originalLength = ideas.length;
+        ideas = ideas.filter((idea) => idea.id !== id);
+        
+        if (ideas.length < originalLength) {
+          if (await saveIdeas(ideas)) {
+            renderIdeas();
+          }
+        }
+      });
+    });
+  } catch (e) {
+    console.error("Delete handler error:", e);
+  }
+}
+
+function exportIdeas() {
+  getIdeas().then(ideas => {
+    if (ideas.length === 0) {
+      alert("No ideas to export");
+      return;
+    }
+    
+    const exportData = {
+      exportedAt: new Date().toISOString(),
+      totalIdeas: ideas.length,
+      ideas: ideas.map(idea => ({
+        number: idea.number,
+        title: idea.title || null,
+        content: idea.content,
+        audio: idea.audio || null,
+        createdAt: new Date(idea.createdAt).toISOString(),
+        createdAtFormatted: formatDateTime(idea.createdAt)
+      }))
+    };
+    
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `eureka-ideas-${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }).catch(e => {
+    console.error("Export failed:", e);
+    alert("Failed to export ideas. Please try again.");
+  });
+}
+
+function showCelebration(ideaNumber) {
+  celebrationMessage.textContent = `Idea #${ideaNumber} captured`;
+  celebrationOverlay.classList.add("show");
+  
+  setTimeout(() => {
+    celebrationOverlay.classList.remove("show");
+  }, 1800);
+}
+
+// Voice Functions
+function getSpeechRecognition() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition;
+}
+
+function startDictation() {
+  const SR = getSpeechRecognition();
+  if (!SR) {
+    alert('Speech recognition not available in this browser.');
+    return;
+  }
+  if (!dictateRecognition) {
+    const rec = new SR();
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.lang = 'en-US';
+    rec.onresult = (event) => {
+      let finalText = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        finalText += event.results[i][0].transcript;
+      }
+      ideaInput.value = `${ideaInput.value} ${finalText}`.trim();
+    };
+    rec.onerror = () => {
+      alert('Could not transcribe voice input.');
+    };
+    dictateRecognition = rec;
+  }
+  try {
+    dictateRecognition.start();
+  } catch (e) {
+    alert('Voice-to-text is busy, try again.');
+  }
+}
+
+async function toggleAudioRecording() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    recordBtn.textContent = '🔴 Record Audio';
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Microphone recording is unavailable in this browser.');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    const recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) audioChunks.push(event.data);
+    };
+    recorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        audioDataUrl = reader.result;
+        audioPreview.src = audioDataUrl;
+        audioPreview.classList.remove('hidden');
+        stream.getTracks().forEach((t) => t.stop());
+      };
+      reader.readAsDataURL(blob);
+    };
+    mediaRecorder = recorder;
+    recorder.start();
+    recordBtn.textContent = '⏹️ Stop Recording';
+  } catch (e) {
+    alert('Microphone access denied or unavailable.');
+  }
+}
+
+// Event Listeners
+pinSubmitBtn.addEventListener("click", handlePINSubmit);
+pinInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    handlePINSubmit();
+  }
+});
+
+captureBtn.addEventListener("click", showCapturePage);
+viewIdeasBtn.addEventListener("click", showIdeasPage);
+settingsBtn.addEventListener("click", () => showPage(settingsPage));
+bestPracticesBtn.addEventListener("click", () => showPage(bestPracticesPage));
+
+// Navigation dropdown handlers for Ideas page
+document.getElementById("navToCapture1").addEventListener("click", showCapturePage);
+document.getElementById("navToSettings1").addEventListener("click", () => showPage(settingsPage));
+document.getElementById("navToBestPractices1").addEventListener("click", () => showPage(bestPracticesPage));
+document.getElementById("navToHome1").addEventListener("click", showFrontPage);
+
+// Navigation dropdown handlers for Settings page
+document.getElementById("navToCapture2").addEventListener("click", showCapturePage);
+document.getElementById("navToIdeas2").addEventListener("click", showIdeasPage);
+document.getElementById("navToBestPractices2").addEventListener("click", () => showPage(bestPracticesPage));
+document.getElementById("navToHome2").addEventListener("click", showFrontPage);
+
+// Navigation dropdown handlers for Best Practices page
+document.getElementById("navToCapture3").addEventListener("click", showCapturePage);
+document.getElementById("navToIdeas3").addEventListener("click", showIdeasPage);
+document.getElementById("navToSettings3").addEventListener("click", () => showPage(settingsPage));
+document.getElementById("navToHome3").addEventListener("click", showFrontPage);
+
+backFromCapture.addEventListener("click", showFrontPage);
+backFromIdeas.addEventListener("click", showFrontPage);
+backFromSettings.addEventListener("click", showFrontPage);
+backFromBestPractices.addEventListener("click", showFrontPage);
+
+sortSelect.addEventListener("change", (e) => {
+  currentSort = e.target.value;
+  renderIdeas();
+});
+
+exportBtn.addEventListener("click", exportIdeas);
+
+// Toggle handlers for talk-to-text and record
+const talkToTextToggle = document.getElementById("talkToTextToggle");
+const recordToggle = document.getElementById("recordToggle");
+
+talkToTextToggle.addEventListener("change", () => {
+  if (talkToTextToggle.checked) {
+    startDictation();
+  } else {
+    if (dictateRecognition) {
+      try {
+        dictateRecognition.stop();
+      } catch (e) {
+        // Already stopped
+      }
+    }
+  }
+});
+
+recordToggle.addEventListener("change", () => {
+  toggleAudioRecording();
+});
+
+ideaTitle.addEventListener("input", async () => {
+  const title = ideaTitle.value.trim();
+  const validation = await validateTitle(title);
+  
+  if (!validation.valid) {
+    showTitleError(validation.error);
+  } else {
+    clearTitleError();
+  }
+});
+
+saveIdeaBtn.addEventListener("click", async () => {
+  try {
+    const content = ideaInput.value.trim();
+    if (!content && !audioDataUrl) {
+      ideaInput.focus();
+      return;
+    }
+
+    const title = ideaTitle.value.trim();
+    const category = document.getElementById("ideaCategory").value.trim();
+    const validation = await validateTitle(title);
+    
+    if (!validation.valid) {
+      showTitleError(validation.error);
+      return;
+    }
+
+    const ideas = await getIdeas();
+    const ideaNumber = incrementIdeaCounter();
+
+    const newIdea = {
+      id: crypto.randomUUID(),
+      number: ideaNumber,
+      title: title || null,
+      category: category || null,
+      content: content || '[Voice note]',
+      audio: audioDataUrl || '',
+      createdAt: Date.now()
+    };
+
+    ideas.unshift(newIdea);
+    
+    if (await saveIdeas(ideas)) {
+      showCelebration(ideaNumber);
+      setTimeout(() => {
+        showFrontPage();
+      }, 1900);
+    }
+  } catch (e) {
+    console.error("Save error:", e);
+    alert("Failed to save idea. Please try again.");
+  }
+});
+
+ideaInput.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+    saveIdeaBtn.click();
+  }
+});
+
+pinToggle.addEventListener("change", () => {
+  if (pinToggle.checked) {
+    pinSetupSection.classList.remove("hidden");
+  } else {
+    pinSetupSection.classList.add("hidden");
+    disablePIN();
+    settingsStatus.textContent = "PIN protection disabled";
+    setTimeout(() => settingsStatus.textContent = "", 2000);
+  }
+});
+
+savePinBtn.addEventListener("click", () => {
+  const pin = newPinInput.value.trim();
+  if (pin.length < 4 || pin.length > 6) {
+    settingsStatus.textContent = "PIN must be 4-6 digits";
+    settingsStatus.style.color = "var(--color-danger)";
+    return;
+  }
+  if (!/^\d+$/.test(pin)) {
+    settingsStatus.textContent = "PIN must contain only numbers";
+    settingsStatus.style.color = "var(--color-danger)";
+    return;
+  }
+  if (createPIN(pin)) {
+    pinSecret = pin;
+    settingsStatus.textContent = "PIN saved successfully";
+    settingsStatus.style.color = "var(--color-text-muted)";
+    newPinInput.value = "";
+    setTimeout(() => settingsStatus.textContent = "", 2000);
+  } else {
+    settingsStatus.textContent = "Failed to save PIN";
+    settingsStatus.style.color = "var(--color-danger)";
+  }
+});
+
+// Initialize
+pinEnabled = isPinEnabled();
+if (pinEnabled) {
+  pinToggle.checked = true;
+  pinSetupSection.classList.remove("hidden");
+}
+
+// Start wake word and shake detection
+initWakeWord();
+initShakeToWake();
+
+console.log('Eureka initialized - Wake word and shake-to-wake active');
+    </script>
+</body>
+</html>

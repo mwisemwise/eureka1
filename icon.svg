@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Eureka icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#46d59d" />
+      <stop offset="100%" stop-color="#2ec4ff" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#071526" />
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#g)" stroke-width="28" />
+  <path d="M196 326h120" stroke="#eaf8ff" stroke-width="24" stroke-linecap="round" />
+  <path d="M256 126v64" stroke="#46d59d" stroke-width="24" stroke-linecap="round" />
+  <path d="M198 198l116 116" stroke="#2ec4ff" stroke-width="24" stroke-linecap="round" />
+</svg>
